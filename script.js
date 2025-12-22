@@ -1,25 +1,22 @@
-function getPoints(value){
-    switch(value){
-        case'nice':
-            return 1
-        case'naughty':
-            return -1
-        default:
-            return-1
-    }
-}
-function checkNaughtyorNice(){
-    const q1 = document.getElementById('q1').value
-    const q2 = document.getElementById('q2').value
-    const q3 = document.getElementById('q3').value
-    const q4 = document.getElementById('q4').value
-    const q5 = document.getElementById('q5').value
+function checkNaughtyOrNice() {
+    let score = 0;
 
-    const score = getPoints(q1)+getPoints(q2)+getPoints(q3)+getPoints(q4)+getPoints(q5)
+    // Good behavior
+    score += document.getElementById("q1").value === "yes" ? 1 : -1;
+    score += document.getElementById("q3").value === "yes" ? 1 : -1;
+    score += document.getElementById("q4").value === "yes" ? 1 : -1;
+    score += document.getElementById("q5").value === "yes" ? 1 : -1;
 
-    if(score >2.5) {
-        alert("Ho Ho Ho! on the nice list you go!")
-    } else{
-       alert('Slow your role, here is some coal!')
+    // Bad behavior (lying)
+    score += document.getElementById("q2").value === "yes" ? -1 : 1;
+
+    const result = document.getElementById("result");
+
+    if (score >= 2) {
+        result.textContent = "You are on the NICE list!";
+        result.className = "result nice";
+    } else {
+        result.textContent = "You are on the NAUGHTY list!";
+        result.className = "result naughty";
     }
 }
