@@ -1,20 +1,79 @@
-body {
-    background-color:#ADD8E6;
+:root{
+    --bg-gradient-1: #0f172a;
+    --bg-gradient-2: #0b3d91;
+    --card-bg: rgba(255,255,255,0.95);
+    --muted: #6b7280;
+    --accent: #ff8a65;
+    --nice: #0f9d58;
+    --naughty: #d32f2f;
 }
 
-.card {
-    border-radius: 15px;
+*{box-sizing:border-box}
+body{
+    font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    margin:0;
+    background: radial-gradient(1200px 600px at 10% 10%, rgba(255,255,255,0.03), transparent), linear-gradient(135deg,var(--bg-gradient-1),var(--bg-gradient-2));
+    color:#0f172a;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    min-height:100vh;
 }
 
-.result {
-    font-size: 1.4rem;
-    font-weight: bold;
+.site-header{
+    color: #fff;
+    background: linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+}
+.site-title{
+    font-family: 'Poppins', 'Nunito', sans-serif;
+    font-weight:700;
+    margin:0;
+    font-size:2rem;
+}
+.site-sub{color:var(--muted); margin:4px 0 0;}
+
+.card{ 
+    border-radius:18px; 
+    overflow:hidden; 
+    background: linear-gradient(180deg, var(--card-bg), #fff);
+    border: none;
 }
 
-.nice {
-    color: green;
+.card-body{ padding:2rem; }
+.card-title{ font-family: 'Poppins', sans-serif; font-size:1.25rem; color:#111827 }
+
+label.form-label{ font-weight:600; color:#374151 }
+.form-select, .form-control{ border-radius:10px; padding:.6rem .75rem; }
+
+.btn-primary{
+    background: linear-gradient(90deg,#7c3aed,#6d28d9);
+    border: none;
+    border-radius: 12px;
+    padding: 0.8rem 1rem;
+    font-weight:700;
+    box-shadow: 0 6px 18px rgba(99,102,241,0.18);
+}
+.btn-primary:active{ transform: translateY(1px) }
+
+#result{ font-size:1.15rem; font-weight:700; padding:0.65rem; border-radius:10px; }
+.result.nice{ color:var(--nice); background: rgba(15,157,88,0.06); }
+.result.naughty{ color:var(--naughty); background: rgba(211,47,47,0.06); }
+
+.pop{
+    animation: pop .45s ease;
+}
+@keyframes pop{
+    0%{ transform: scale(.9); opacity:0 }
+    60%{ transform: scale(1.02); opacity:1 }
+    100%{ transform: scale(1); }
 }
 
-.naughty {
-    color: red;
+@media (min-width: 992px){
+    .container{ max-width:720px }
 }
+
+/* small decorative touches */
+.card-shadow{ box-shadow: 0 10px 30px rgba(2,6,23,0.45) }
+
+.muted{ color:var(--muted) }
+
+.hint{ font-size:0.9rem; color:var(--muted) }

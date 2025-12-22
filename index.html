@@ -4,16 +4,27 @@
     <title>Naughty or Nice Checker</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Quick Naughty or Nice checklist — answer a few fun questions to see where you land." />
 
     <link
         href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
         rel="stylesheet"
     />
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;700&family=Poppins:wght@600&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
+<header class="site-header py-4">
+    <div class="container text-center">
+        <h1 class="site-title">🎄 Naughty or Nice</h1>
+        <p class="site-sub">A friendly checklist to see where you land this year</p>
+    </div>
+</header>
 <div class="container mt-5">
     <div class="row justify-content-center">
         <div class="col-md-8 col-lg-6">
@@ -73,19 +84,20 @@
 
                     <!-- BUTTON AT BOTTOM OF CARD -->
                     <div class="d-grid mt-4">
-                        <button class="btn btn-primary btn-lg" onclick="checkNaughtyOrNice()">
+                        <button id="checkBtn" class="btn btn-primary btn-lg" onclick="checkNaughtyOrNice()">
                             Check My List Status
                         </button>
                     </div>
 
                     <!-- RESULT -->
-                    <div id="result" class="text-center mt-3"></div>
+                    <div id="result" class="text-center mt-3" role="status" aria-live="polite"></div>
                 </div>
             </div>
         </div>
     </div>
 </div>
+</div>
 
-<script src="script.js"></script>
+<script src="scripts.js"></script>
 </body>
 </html>

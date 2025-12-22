@@ -11,12 +11,19 @@ function checkNaughtyOrNice() {
     score += document.getElementById("q2").value === "yes" ? -1 : 1;
 
     const result = document.getElementById("result");
-
+    // friendly phrasing and animation
     if (score >= 2) {
-        result.textContent = "You are on the NICE list!";
-        result.className = "result nice";
+        result.textContent = "You're on the NICE list — well done!";
+        result.className = "result nice pop";
     } else {
-        result.textContent = "You are on the NAUGHTY list!";
-        result.className = "result naughty";
+        result.textContent = "You're on the NAUGHTY list — try again next year!";
+        result.className = "result naughty pop";
+    }
+
+    // small UX: flash the button and re-enable
+    const btn = document.getElementById('checkBtn');
+    if(btn){
+        btn.disabled = true;
+        setTimeout(()=> btn.disabled = false, 800);
     }
 }
